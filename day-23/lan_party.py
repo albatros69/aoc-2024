@@ -17,16 +17,17 @@ for l in lines:
 adjacency = dict(adjacency.items())
 
 
-all_three = {
+all_three_starting_w_t = {
     frozenset((a, b, c))
     for a, b, c in combinations(adjacency, 3)
-    if {a, b} <= adjacency[c] and a in adjacency[b]
+    if {a, b} <= adjacency[c]
+    and a in adjacency[b]
+    and any(t.startswith("t") for t in (a, b, c))
 }
 
 print(
     "Part 1:",
-    # len(all_three),
-    sum(any(t.startswith("t") for t in c) for c in all_three),
+    len(all_three_starting_w_t),
 )
 
 
@@ -35,7 +36,10 @@ def all_connected(group: set):
 
 
 groups = set()
+seen = set()
 for k in adjacency:
+    if k in seen:
+        continue
     group = set()
     queue = [k]
     while all_connected(group) and queue:
@@ -45,6 +49,7 @@ for k in adjacency:
                 continue
             group.add(n)
             queue.append(n)
+            seen.add(n)
     groups.add(frozenset(group))
 
 print("Part 2:", ",".join(sorted(max(groups, key=len))))
