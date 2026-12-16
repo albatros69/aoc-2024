@@ -25,10 +25,7 @@ all_three_starting_w_t = {
     and any(t.startswith("t") for t in (a, b, c))
 }
 
-print(
-    "Part 1:",
-    len(all_three_starting_w_t),
-)
+print("Part 1:", len(all_three_starting_w_t))
 
 
 def all_connected(group: set):
