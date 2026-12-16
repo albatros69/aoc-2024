@@ -20,7 +20,7 @@ def rnd_generator(secret: int, end: int | None = None) -> Generator[int]:
 
     result = secret
     it = 0
-    while it < end:
+    while end is None or it < end:
         result = evolve(result)
         yield result
         it += 1
