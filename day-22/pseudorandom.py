@@ -31,5 +31,5 @@ def rnd_generator(secret: int, end: int | None = None) -> Generator[int]:
 stop = 2000
 print(
     "Part 1:",
-    sum(next(islice(rnd_generator(int(l), stop), stop - 1, stop)) for l in lines),
+    sum(next(islice(rnd_generator(int(l)), stop - 1, stop)) for l in lines),
 )
