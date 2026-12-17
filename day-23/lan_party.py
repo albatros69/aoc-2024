@@ -47,7 +47,7 @@ seen = set()
 for k in adjacency:
     if k in seen:
         continue
-    group = set()
+    group = set((k,))
     queue = [k]
     while all_connected(group) and queue:
         current = queue.pop()
