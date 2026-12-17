@@ -3,7 +3,6 @@
 import sys
 from collections import defaultdict
 from itertools import combinations
-from pprint import pp
 
 lines = []
 for line in sys.stdin:
@@ -27,6 +26,17 @@ all_three_starting_w_t = {
 
 print("Part 1:", len(all_three_starting_w_t))
 
+all_three_starting_w_t = set()
+for k in adjacency:
+    for n in adjacency[k] - {k}:
+        all_three_starting_w_t.update(
+            frozenset((k, n, a))
+            for a in adjacency[k] & adjacency[n] - {k, n}
+            if any(x.startswith("t") for x in (k, n, a))
+        )
+
+print("Part 1(bis):", len(all_three_starting_w_t))
+
 
 def all_connected(group: set):
     return all(group <= adjacency[c] for c in group)
@@ -42,11 +52,11 @@ for k in adjacency:
     while all_connected(group) and queue:
         current = queue.pop()
         for n in adjacency[current]:
-            if current in group or not all_connected(group | {n}):
+            if n in group or not all_connected(group | {n}):
                 continue
             group.add(n)
             queue.append(n)
-            seen.add(n)
+    seen.update(group)
     groups.add(frozenset(group))
 
 print("Part 2:", ",".join(sorted(max(groups, key=len))))
