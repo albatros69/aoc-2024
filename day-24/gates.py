@@ -1,7 +1,6 @@
 #! /usr/bin/env python
 
 import sys
-from itertools import permutations
 
 lines = []
 for line in sys.stdin:
